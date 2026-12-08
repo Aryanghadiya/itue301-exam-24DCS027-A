@@ -18,38 +18,50 @@ export default function ParcelCard({
   const badgeColor = STATUS_COLORS[status] || 'grey';
 
   return (
-    <div className="parcel-card">
+    <article className="parcel-card">
       <div className="parcel-header">
-        <span className="tracking-id">{trackingId}</span>
-        <span className="badge" style={{ backgroundColor: badgeColor }}>
-          {status}
-        </span>
+        <div>
+          <div className="tracking-id">{trackingId}</div>
+        </div>
+        <div className="parcel-tags">
+          {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
+          <span className="badge">
+            <span className="badge-dot" style={{ backgroundColor: badgeColor }} />
+            {status}
+          </span>
+        </div>
       </div>
 
-      {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
-
-      <p>
-        <strong>Destination:</strong> {destinationCity}
-      </p>
-      <p>
-        <strong>Weight:</strong> {weightKg} kg
-      </p>
-      <p>
-        <strong>Service:</strong> {serviceType}
-      </p>
-      <p>
-        <strong>Charge:</strong> ₹{charge}
-      </p>
+      <div className="parcel-meta">
+        <div className="meta-item">
+          <span className="meta-label">Destination</span>
+          <span className="meta-value">{destinationCity}</span>
+        </div>
+        <div className="meta-item">
+          <span className="meta-label">Weight</span>
+          <span className="meta-value">{weightKg} kg</span>
+        </div>
+        <div className="meta-item">
+          <span className="meta-label">Service</span>
+          <span className="meta-value">{serviceType}</span>
+        </div>
+        <div className="meta-item">
+          <span className="meta-label">Charge</span>
+          <span className="meta-value">₹{charge}</span>
+        </div>
+      </div>
 
       {status === 'booked' && (
-        <button
-          type="button"
-          className="btn btn-danger"
-          onClick={() => onCancel(trackingId)}
-        >
-          Cancel
-        </button>
+        <div className="parcel-footer">
+          <button
+            type="button"
+            className="btn btn-danger-outline btn-sm"
+            onClick={() => onCancel(trackingId)}
+          >
+            Cancel
+          </button>
+        </div>
       )}
-    </div>
+    </article>
   );
 }

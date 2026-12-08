@@ -89,14 +89,21 @@ export default function BookParcelPage() {
   }
 
   return (
-    <div className="container" style={{ maxWidth: '560px' }}>
-      <div className="card">
-        <h2>Book a Parcel</h2>
+    <main className="container container-medium">
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Book a Parcel</h1>
+          <p className="page-subtitle">
+            Select an operational origin hub and calculate shipping charges live.
+          </p>
+        </div>
+      </div>
 
+      <div className="card">
         {error && <div className="alert alert-error">{error}</div>}
         {bookedTrackingId && (
           <div className="alert alert-success">
-            Parcel booked successfully! Tracking ID: <strong>{bookedTrackingId}</strong>
+            Parcel booked successfully. Tracking ID: <strong>{bookedTrackingId}</strong>
           </div>
         )}
 
@@ -112,7 +119,7 @@ export default function BookParcelPage() {
               <option value="">Select an origin hub</option>
               {hubs.map((hub) => (
                 <option key={hub._id} value={hub._id} disabled={!hub.isOperational}>
-                  {hub.name} ({hub.city}) {!hub.isOperational ? '- Non-Operational' : ''}
+                  {hub.name} ({hub.city}) {!hub.isOperational ? '— Non-Operational' : ''}
                 </option>
               ))}
             </select>
@@ -130,41 +137,44 @@ export default function BookParcelPage() {
             />
           </div>
 
-          <div className="form-group">
-            <label htmlFor="weightKg">Weight (kg)</label>
-            <input
-              id="weightKg"
-              type="number"
-              step="0.1"
-              min="0.1"
-              max="30"
-              value={weightKg}
-              onChange={(e) => setWeightKg(e.target.value)}
-              required
-            />
-          </div>
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="weightKg">Weight (kg)</label>
+              <input
+                id="weightKg"
+                type="number"
+                step="0.1"
+                min="0.1"
+                max="30"
+                value={weightKg}
+                onChange={(e) => setWeightKg(e.target.value)}
+                required
+              />
+            </div>
 
-          <div className="form-group">
-            <label htmlFor="serviceType">Service Type</label>
-            <select
-              id="serviceType"
-              value={serviceType}
-              onChange={(e) => setServiceType(e.target.value)}
-            >
-              <option value="standard">Standard</option>
-              <option value="express">Express (1.5x)</option>
-            </select>
+            <div className="form-group">
+              <label htmlFor="serviceType">Service Type</label>
+              <select
+                id="serviceType"
+                value={serviceType}
+                onChange={(e) => setServiceType(e.target.value)}
+              >
+                <option value="standard">Standard</option>
+                <option value="express">Express (1.5x)</option>
+              </select>
+            </div>
           </div>
 
           <div className="estimate-box">
-            Estimated Charge: ₹{estimatedCharge}
+            <span className="estimate-label">Estimated Charge</span>
+            <span className="estimate-value">₹{estimatedCharge}</span>
           </div>
 
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
-            {submitting ? 'Booking...' : 'Book Parcel'}
+          <button type="submit" className="btn btn-primary btn-full" disabled={submitting}>
+            {submitting ? 'Booking parcel...' : 'Book Parcel'}
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

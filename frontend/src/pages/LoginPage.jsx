@@ -68,14 +68,21 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="container" style={{ maxWidth: '460px' }}>
+    <main className="container container-narrow">
       <div className="card">
-        <h2>{mode === 'login' ? 'Login to SwiftParcel' : 'Create Customer Account'}</h2>
+        <h1 className="card-title">
+          {mode === 'login' ? 'Sign in to SwiftParcel' : 'Create customer account'}
+        </h1>
+        <p className="card-description">
+          {mode === 'login'
+            ? 'Enter your credentials to book and track shipments.'
+            : 'Register as a customer to start shipping parcels.'}
+        </p>
 
-        <div className="tabs">
+        <div className="segmented-tabs">
           <button
             type="button"
-            className={`filter-btn ${mode === 'login' ? 'active' : ''}`}
+            className={`segmented-tab ${mode === 'login' ? 'active' : ''}`}
             onClick={() => {
               setMode('login');
               setError('');
@@ -86,7 +93,7 @@ export default function LoginPage() {
           </button>
           <button
             type="button"
-            className={`filter-btn ${mode === 'register' ? 'active' : ''}`}
+            className={`segmented-tab ${mode === 'register' ? 'active' : ''}`}
             onClick={() => {
               setMode('register');
               setError('');
@@ -108,6 +115,7 @@ export default function LoginPage() {
                 <input
                   id="name"
                   type="text"
+                  placeholder="Aryan Ghadiya"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -118,6 +126,7 @@ export default function LoginPage() {
                 <input
                   id="phone"
                   type="text"
+                  placeholder="9876543210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
@@ -126,10 +135,11 @@ export default function LoginPage() {
           )}
 
           <div className="form-group">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Email Address</label>
             <input
               id="email"
               type="email"
+              placeholder="name@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -141,6 +151,7 @@ export default function LoginPage() {
             <input
               id="password"
               type="password"
+              placeholder="Minimum 6 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -148,11 +159,11 @@ export default function LoginPage() {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
+          <button type="submit" className="btn btn-primary btn-full" disabled={submitting}>
             {submitting ? 'Please wait...' : mode === 'login' ? 'Login' : 'Register'}
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

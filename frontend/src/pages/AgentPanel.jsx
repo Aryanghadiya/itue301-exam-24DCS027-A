@@ -96,72 +96,97 @@ export default function AgentPanel() {
   }
 
   return (
-    <div className="container">
-      <h2>Agent Operations Panel</h2>
+    <main className="container">
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Agent Operations Panel</h1>
+          <p className="page-subtitle">
+            Manage hub availability and advance parcel delivery stages.
+          </p>
+        </div>
+      </div>
 
       {error && <div className="alert alert-error">{error}</div>}
       {message && <div className="alert alert-success">{message}</div>}
 
       <div className="card">
-        <h3>Manage Hubs</h3>
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Hub Name</th>
-              <th>City</th>
-              <th>Pincode</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {hubs.map((hub) => (
-              <tr key={hub._id}>
-                <td>{hub.name}</td>
-                <td>{hub.city}</td>
-                <td>{hub.pincode}</td>
-                <td>{hub.isOperational ? 'Operational' : 'Non-Operational'}</td>
-                <td>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => handleToggleHub(hub._id)}
-                  >
-                    Toggle Status
-                  </button>
-                </td>
+        <h2 className="card-title">Manage Hubs</h2>
+        <p className="card-description">
+          Toggling a hub updates MongoDB and invalidates the cached hub list.
+        </p>
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Hub Name</th>
+                <th>City</th>
+                <th>Pincode</th>
+                <th>Status</th>
+                <th>Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {hubs.map((hub) => (
+                <tr key={hub._id}>
+                  <td>{hub.name}</td>
+                  <td>{hub.city}</td>
+                  <td>{hub.pincode}</td>
+                  <td>
+                    <span
+                      className={`status-pill ${
+                        hub.isOperational ? 'status-pill-ok' : 'status-pill-off'
+                      }`}
+                    >
+                      {hub.isOperational ? 'Operational' : 'Non-Operational'}
+                    </span>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => handleToggleHub(hub._id)}
+                    >
+                      Toggle Status
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div className="card">
-        <h3>Update Parcel Status</h3>
+        <h2 className="card-title">Update Parcel Status</h2>
+        <p className="card-description">
+          Advance a parcel to its immediate next stage (booked → in-transit → out-for-delivery → delivered).
+        </p>
         <form onSubmit={handleAdvanceStatus}>
-          <div className="form-group">
-            <label htmlFor="parcelId">Parcel MongoDB ID</label>
-            <input
-              id="parcelId"
-              type="text"
-              placeholder="Paste parcel _id"
-              value={parcelId}
-              onChange={(e) => setParcelId(e.target.value)}
-              required
-            />
-          </div>
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="parcelId">Parcel MongoDB ID</label>
+              <input
+                id="parcelId"
+                type="text"
+                placeholder="Paste parcel _id"
+                value={parcelId}
+                onChange={(e) => setParcelId(e.target.value)}
+                required
+              />
+            </div>
 
-          <div className="form-group">
-            <label htmlFor="nextStatus">Next Status</label>
-            <select
-              id="nextStatus"
-              value={nextStatus}
-              onChange={(e) => setNextStatus(e.target.value)}
-            >
-              <option value="in-transit">in-transit</option>
-              <option value="out-for-delivery">out-for-delivery</option>
-              <option value="delivered">delivered</option>
-            </select>
+            <div className="form-group">
+              <label htmlFor="nextStatus">Next Status</label>
+              <select
+                id="nextStatus"
+                value={nextStatus}
+                onChange={(e) => setNextStatus(e.target.value)}
+              >
+                <option value="in-transit">in-transit</option>
+                <option value="out-for-delivery">out-for-delivery</option>
+                <option value="delivered">delivered</option>
+              </select>
+            </div>
           </div>
 
           <button type="submit" className="btn btn-primary">
@@ -169,6 +194,6 @@ export default function AgentPanel() {
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

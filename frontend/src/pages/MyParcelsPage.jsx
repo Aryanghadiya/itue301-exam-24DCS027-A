@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import ParcelCard from '../components/ParcelCard';
 import { useAuth } from '../context/AuthContext';
 
@@ -90,8 +90,18 @@ export default function MyParcelsPage() {
       : parcels.filter((parcel) => parcel.status === statusFilter);
 
   return (
-    <div className="container">
-      <h2>My Parcels</h2>
+    <main className="container">
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">My Parcels</h1>
+          <p className="page-subtitle">
+            Track active shipments, filter by status, or cancel booked parcels.
+          </p>
+        </div>
+        <Link to="/book" className="btn btn-primary btn-sm">
+          Book New Parcel
+        </Link>
+      </div>
 
       <div className="filter-bar">
         {STATUS_FILTERS.map((status) => (
@@ -106,11 +116,11 @@ export default function MyParcelsPage() {
         ))}
       </div>
 
-      {loading && <p>Loading your parcels...</p>}
+      {loading && <div className="loading-state">Loading your parcels...</div>}
       {error && <div className="alert alert-error">{error}</div>}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <div className="card">No parcels found for the selected filter.</div>
+        <div className="empty-state">No parcels found for the selected filter.</div>
       )}
 
       {!loading && !error && filteredParcels.length > 0 && (
@@ -129,6 +139,6 @@ export default function MyParcelsPage() {
           ))}
         </div>
       )}
-    </div>
+    </main>
   );
 }

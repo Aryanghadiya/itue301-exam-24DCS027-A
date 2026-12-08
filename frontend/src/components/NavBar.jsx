@@ -1,9 +1,10 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function NavBar() {
   const { customer, token, role, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   function handleLogout() {
     logout();
@@ -11,32 +12,65 @@ export default function NavBar() {
   }
 
   return (
-    <nav className="navbar">
-      <Link to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'} className="navbar-brand">
-        SwiftParcel
-      </Link>
+    <header className="navbar">
+      <div className="navbar-inner">
+        <Link
+          to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'}
+          className="navbar-brand"
+        >
+          <span className="brand-mark">SP</span>
+          <span>SwiftParcel</span>
+        </Link>
 
-      <div className="navbar-links">
-        {!token ? (
-          <Link to="/">Login / Register</Link>
-        ) : (
-          <>
-            {role === 'customer' && (
-              <>
-                <Link to="/book">Book Parcel</Link>
-                <Link to="/my-parcels">My Parcels</Link>
-              </>
-            )}
-            {role === 'agent' && <Link to="/agent">Agent Panel</Link>}
-            <span className="navbar-user">
-              {customer?.name} ({role})
-            </span>
-            <button type="button" className="btn btn-secondary" onClick={handleLogout}>
-              Logout
-            </button>
-          </>
-        )}
+        <nav className="navbar-links">
+          {!token ? (
+            <Link
+              to="/"
+              className={`nav-link ${location.pathname === '/' ? 'nav-link-active' : ''}`}
+            >
+              Sign in
+            </Link>
+          ) : (
+            <>
+              {role === 'customer' && (
+                <>
+                  <Link
+                    to="/book"
+                    className={`nav-link ${location.pathname === '/book' ? 'nav-link-active' : ''}`}
+                  >
+                    Book Parcel
+                  </Link>
+                  <Link
+                    to="/my-parcels"
+                    className={`nav-link ${location.pathname === '/my-parcels' ? 'nav-link-active' : ''}`}
+                  >
+                    My Parcels
+                  </Link>
+                </>
+              )}
+              {role === 'agent' && (
+                <Link
+                  to="/agent"
+                  className={`nav-link ${location.pathname === '/agent' ? 'nav-link-active' : ''}`}
+                >
+                  Agent Panel
+                </Link>
+              )}
+              <span className="navbar-divider" aria-hidden="true" />
+              <span className="navbar-user">
+                {customer?.name} · {role}
+              </span>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </>
+          )}
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }
