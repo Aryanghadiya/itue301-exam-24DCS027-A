@@ -110,7 +110,8 @@ Measured using `npm run build` (`vite build`) before and after wrapping `AgentPa
 | Build State | Main JS Bundle | Separate `AgentPanel` Chunk |
 | :--- | :--- | :--- |
 | Before Lazy Loading | `176.98 kB` (gzip: `56.70 kB`) | None (bundled in main JS) |
-| After Lazy Loading | `175.22 kB` (gzip: `56.71 kB`) | `3.05 kB` (gzip: `1.15 kB`) |
+| After Lazy Loading (Initial UI) | `175.22 kB` (gzip: `56.71 kB`) | `3.05 kB` (gzip: `1.15 kB`) |
+| After Lazy Loading (Minimal SaaS Redesign) | `177.40 kB` (gzip: `57.20 kB`) | `3.78 kB` (gzip: `1.38 kB`) |
 
 ---
 
